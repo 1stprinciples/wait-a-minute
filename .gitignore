@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.envv
+.openrouter_key
+.venv/
+DETAILED_REVIEW_LATEST.md
+
+results/*
+!results/README.md
+!results/.gitkeep

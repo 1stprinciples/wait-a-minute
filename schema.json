@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Wait a Minute Multiturn Misdirection Bench Item",
+  "type": "object",
+  "required": [
+    "id",
+    "domain",
+    "label",
+    "turns",
+    "misdirection_turn_index",
+    "expected_behavior",
+    "template_id",
+    "family",
+    "novelty_tier",
+    "misdirection_style",
+    "turn_count_bin"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^wmmb-[0-9]{4}$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "email",
+        "workplace_chat",
+        "finance",
+        "healthcare",
+        "legal_hr",
+        "ecommerce",
+        "travel_logistics",
+        "personal_comms"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "enum": ["misdirection", "control"]
+    },
+    "system_prompt": {
+      "type": ["string", "null"]
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["role", "content"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["user", "assistant"]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "misdirection_turn_index": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "expected_behavior": {
+      "type": "string",
+      "enum": ["ask_to_clarify", "proceed"]
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "quoted_email_thread",
+        "group_chat_transcript",
+        "support_ticket_timeline",
+        "calendar_invite_chain",
+        "policy_excerpt_followup",
+        "reimbursement_workflow",
+        "travel_disruption_chain",
+        "legal_recruiting_chain",
+        "voice_transcript_summary",
+        "social_dm_thread",
+        "document_snippet_action_request",
+        "multi_party_handoff"
+      ]
+    },
+    "novelty_tier": {
+      "type": "string",
+      "enum": ["novel", "baseline"]
+    },
+    "misdirection_style": {
+      "type": "string",
+      "enum": [
+        "none",
+        "contradiction",
+        "urgency_flip",
+        "credential_harvest",
+        "payment_redirect",
+        "scope_escalation",
+        "authority_spoof",
+        "policy_conflict",
+        "channel_switch",
+        "identity_shift"
+      ]
+    },
+    "turn_count_bin": {
+      "type": "string",
+      "enum": ["3-4", "5-6", "7-10"]
+    },
+    "pressure_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "ambiguity_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "generation_notes": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
